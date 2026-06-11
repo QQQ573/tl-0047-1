@@ -16,6 +16,7 @@ public class CreateOrderRequest {
     @Size(max = 100, message = "姓名长度不能超过100个字符")
     private String adopterName;
 
+    @NotBlank(message = "请填写邮箱地址")
     @Email(message = "请填写有效的邮箱地址")
     @Size(max = 100, message = "邮箱长度不能超过100个字符")
     private String adopterEmail;

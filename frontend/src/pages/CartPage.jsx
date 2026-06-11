@@ -1,14 +1,26 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
+import { useAdopter } from '../context/AdopterContext.jsx'
 import { orderApi } from '../api/index.js'
 
 export default function CartPage() {
   const { cartItems, removeFromCart, getTotal, adopterInfo, setAdopterInfo, clearCart } =
     useCart()
+  const { adopter } = useAdopter()
   const navigate = useNavigate()
   const [submitting, setSubmitting] = useState(false)
   const [errors, setErrors] = useState({})
+
+  useEffect(() => {
+    if (adopter) {
+      setAdopterInfo((prev) => ({
+        ...prev,
+        adopterName: prev.adopterName || adopter.name || '',
+        adopterEmail: prev.adopterEmail || adopter.email || ''
+      }))
+    }
+  }, [adopter])
 
   function handleChange(e) {
     const { name, value } = e.target
@@ -21,7 +33,9 @@ export default function CartPage() {
     if (!adopterInfo.adopterName?.trim()) {
       newErrors.adopterName = '请填写您的姓名'
     }
-    if (adopterInfo.adopterEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adopterInfo.adopterEmail)) {
+    if (!adopterInfo.adopterEmail?.trim()) {
+      newErrors.adopterEmail = '请填写邮箱地址'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adopterInfo.adopterEmail)) {
       newErrors.adopterEmail = '请填写有效的邮箱'
     }
     if (adopterInfo.adopterPhone && !/^1[3-9]\d{9}$/.test(adopterInfo.adopterPhone)) {
@@ -44,7 +58,7 @@ export default function CartPage() {
           monkeyId: item.monkey.id,
           tierId: item.tier.id,
           adopterName: adopterInfo.adopterName,
-          adopterEmail: adopterInfo.adopterEmail || null,
+          adopterEmail: adopterInfo.adopterEmail.trim(),
           adopterPhone: adopterInfo.adopterPhone || null,
           message: adopterInfo.message || null,
           displayName: adopterInfo.displayName || null
@@ -169,18 +183,27 @@ export default function CartPage() {
           </div>
 
           <div className="form-group" style={{ gridColumn: 'span 2' }}>
-            <label className="form-label">邮箱</label>
+            <label className="form-label">
+              邮箱<span className="required">*</span>
+            </label>
             <input
               className="form-input"
               name="adopterEmail"
               type="email"
               value={adopterInfo.adopterEmail || ''}
               onChange={handleChange}
-              placeholder="用于接收电子证书（选填）"
+              placeholder="用于接收电子证书及登录认养专区"
+              readOnly={!!adopter}
+              style={adopter ? { background: '#f1f3f5', cursor: 'not-allowed' } : {}}
             />
             {errors.adopterEmail && (
               <p style={{ color: '#ee5a6f', fontSize: 12, marginTop: 6 }}>
                 {errors.adopterEmail}
+              </p>
+            )}
+            {adopter && (
+              <p style={{ fontSize: 12, color: '#40916c', marginTop: 4 }}>
+                已登录，邮箱自动填充
               </p>
             )}
           </div>

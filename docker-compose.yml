@@ -3,14 +3,14 @@ version: '3.8'
 services:
   mysql:
     image: mysql:8.0
-    container_name: golden-monkey-mysql
+    container_name: golden-monkey-mysql-47
     environment:
       MYSQL_ROOT_PASSWORD: root123456
       MYSQL_DATABASE: golden_monkey
       MYSQL_USER: monkey_user
       MYSQL_PASSWORD: monkey_pass123
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ./backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
@@ -27,9 +27,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: golden-monkey-backend
+    container_name: golden-monkey-backend-47
     ports:
-      - "8085:8080"
+      - "8086:8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/golden_monkey?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_USERNAME: monkey_user
@@ -44,9 +44,9 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: golden-monkey-frontend
+    container_name: golden-monkey-frontend-47
     ports:
-      - "3005:80"
+      - "3006:80"
     depends_on:
       - backend
     networks:

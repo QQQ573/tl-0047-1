@@ -80,12 +80,12 @@ public class AdopterController {
         if (info == null) {
             return Result.error(401, "未登录或登录已过期");
         }
-        List<OrderVO> orders = orderService.getCompletedOrdersByEmail(info.getEmail());
+        List<OrderVO> orders = orderService.getCompletedOrdersByEmail(info.getEmail().toLowerCase());
         return Result.success(orders);
     }
 
     private String findAdopterNameByEmail(String email) {
-        List<OrderVO> orders = orderService.getCompletedOrdersByEmail(email);
+        List<OrderVO> orders = orderService.getCompletedOrdersByEmail(email.toLowerCase());
         if (!orders.isEmpty()) {
             return orders.get(0).getAdopterName();
         }

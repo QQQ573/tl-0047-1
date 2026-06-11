@@ -59,7 +59,7 @@ public class OrderService {
         order.setMonkeyId(request.getMonkeyId());
         order.setTierId(request.getTierId());
         order.setAdopterName(request.getAdopterName());
-        order.setAdopterEmail(request.getAdopterEmail());
+        order.setAdopterEmail(request.getAdopterEmail() != null ? request.getAdopterEmail().trim().toLowerCase() : null);
         order.setAdopterPhone(request.getAdopterPhone());
         order.setMessage(request.getMessage());
         order.setTotalAmount(tier.getPrice());
