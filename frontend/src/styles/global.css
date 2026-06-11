@@ -405,6 +405,21 @@ body {
   box-shadow: none;
 }
 
+.btn-secondary {
+  background: #f1f3f5;
+  color: #495057;
+  border: 1px solid #dee2e6;
+}
+
+.btn-secondary:hover {
+  background: #e9ecef;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn-large {
   padding: 16px 48px;
   font-size: 17px;
@@ -1331,4 +1346,164 @@ body {
 
 .news-card:hover .news-arrow {
   transform: translateX(4px);
+}
+
+.page-loading {
+  text-align: center;
+  padding: 80px 20px;
+  color: #888;
+  font-size: 15px;
+}
+
+.my-adoptions-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #d8f3dc;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.error-banner {
+  background: linear-gradient(135deg, #ffe3e3, #ffc9c9);
+  color: #c92a2a;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.empty-state {
+  background: white;
+  border-radius: 16px;
+  padding: 80px 40px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.stats-bar {
+  background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 100%);
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e9ecef;
+  transition: all 0.3s;
+}
+
+.order-card:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed #dee2e6;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.order-monkey {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.order-monkey-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #d8f3dc;
+}
+
+.order-no {
+  font-size: 12px;
+  color: #868e96;
+  margin-top: 4px;
+  font-family: monospace;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-success {
+  background: linear-gradient(135deg, #51cf66, #40c057);
+  color: white;
+}
+
+.order-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  background: #f8f9fa;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.info-label {
+  display: block;
+  font-size: 12px;
+  color: #868e96;
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-size: 15px;
+  color: #343a40;
+  font-weight: 500;
+}
+
+.order-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid #f1f3f5;
+}
+
+.my-adoptions-btn {
+  font-size: 14px !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.my-adoptions-btn:hover {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.15);
 }

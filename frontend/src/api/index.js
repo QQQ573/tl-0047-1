@@ -50,6 +50,15 @@ export const authApi = {
   logout: () => api.post('/auth/logout')
 }
 
+export const adopterApi = {
+  sendCode: (data) => api.post('/adopter/send-code', data),
+  verify: (data) => api.post('/adopter/verify', data),
+  getOrders: (token) =>
+    api.get('/adopter/orders', {
+      headers: { Authorization: 'Bearer ' + token }
+    })
+}
+
 export const diaryApi = {
   getByMonkeyId: (monkeyId) => api.get(`/monkeys/${monkeyId}/diaries`),
   getLatest: (limit = 5) => api.get(`/diaries/latest?limit=${limit}`)

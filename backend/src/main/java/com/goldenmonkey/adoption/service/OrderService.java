@@ -118,6 +118,23 @@ public class OrderService {
         return orderRepository.findById(id).map(this::getOrderVO);
     }
 
+    public List<OrderVO> getCompletedOrdersByEmail(String email) {
+        List<AdoptionOrder> orders = orderRepository.findByAdopterEmailAndStatusOrderByUpdatedAtDesc(email, "COMPLETED");
+        return orders.stream().sorted((a, b) -> {
+            LocalDateTime pa = getPaidAt(a);
+            LocalDateTime pb = getPaidAt(b);
+            if (pa == null && pb == null) return 0;
+            if (pa == null) return 1;
+            if (pb == null) return -1;
+            return pb.compareTo(pa);
+        }).map(this::getOrderVO).toList();
+    }
+
+    private LocalDateTime getPaidAt(AdoptionOrder order) {
+        Optional<Payment> p = paymentService.getPaymentByOrderId(order.getId());
+        return p.map(Payment::getPaidAt).orElse(null);
+    }
+
     private OrderVO getOrderVO(AdoptionOrder order) {
         Optional<Monkey> monkeyOpt = monkeyService.getMonkeyEntityById(order.getMonkeyId());
         Optional<AdoptionTier> tierOpt = tierService.getTierById(order.getTierId());
@@ -136,6 +153,8 @@ public class OrderService {
         vo.setStatus(order.getStatus());
         vo.setCreatedAt(order.getCreatedAt());
         vo.setUpdatedAt(order.getUpdatedAt());
+        vo.setAdopterName(order.getAdopterName());
+        vo.setAdopterEmail(order.getAdopterEmail());
 
         if (monkey != null) {
             vo.setMonkeyName(monkey.getName());
@@ -147,8 +166,16 @@ public class OrderService {
 
         if (order.getCertificateId() != null) {
             Optional<Certificate> certOpt = certificateService.getCertificateByOrderId(order.getId());
-            certOpt.ifPresent(c -> vo.setCertificateNo(c.getCertificateNo()));
+            certOpt.ifPresent(c -> {
+                vo.setCertificateNo(c.getCertificateNo());
+                if (c.getStartDate() != null) {
+                    vo.setAdoptionDate(c.getStartDate());
+                }
+            });
         }
+
+        Optional<Payment> paymentOpt = paymentService.getPaymentByOrderId(order.getId());
+        paymentOpt.ifPresent(p -> vo.setPaidAt(p.getPaidAt()));
 
         return vo;
     }

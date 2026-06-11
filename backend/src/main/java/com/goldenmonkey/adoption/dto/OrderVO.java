@@ -3,6 +3,7 @@ package com.goldenmonkey.adoption.dto;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
@@ -19,4 +20,8 @@ public class OrderVO {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String certificateNo;
+    private String adopterName;
+    private String adopterEmail;
+    private LocalDate adoptionDate;
+    private LocalDateTime paidAt;
 }
